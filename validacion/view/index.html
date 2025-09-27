@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Código de Verificación</title>
+  <link rel="stylesheet" href="index.css" />
+  
+</head>
+<body>
+  <div class="imagen2">
+    <img src="../../bienbenida/view/imagen02.png" alt=""/>
+  </div>
+
+  <div class="texto">
+    <p class="parrafo1">hola <span id="usuarioData"></span></p>
+    <p class="parrafo2">Digite el codigo de verificacion</p>
+
+     <h1>Validar Código</h1>
+    <div class="input-container">
+        <div>
+            <input type="text" maxlength="1" id="input0" />
+            <p id="status0" class="status"></p>
+        </div>
+        <div>
+            <input type="text" maxlength="1" id="input1" />
+            <p id="status1" class="status"></p>
+        </div>
+        <div>
+            <input type="text" maxlength="1" id="input2" />
+            <p id="status2" class="status"></p>
+        </div>
+        <div>
+            <input type="text" maxlength="1" id="input3" />
+            <p id="status3" class="status"></p>
+        </div>
+        <div>
+            <input type="text" maxlength="1" id="input4" />
+            <p id="status4" class="status"></p>
+        </div>
+  </div>
+  <button id="btnValidar">Validar</button>
+
+  <script>
+    // Recupera el código guardado en localStorage
+    const codigoVerificacion = JSON.parse(localStorage.getItem('codigoVerificacion')) || [];
+
+
+    function validar() {
+      let todosCorrectos = true;
+      for(let i = 0; i < 5; i++) {
+        const input = document.getElementById('input' + i);
+        const status = document.getElementById('status' + i);
+        const valor = input.value.trim();
+
+        if(valor === codigoVerificacion[i].toString()) {
+          status.textContent = "Correcto";
+          status.className = "status correcto";
+        } else {
+          status.textContent = "Incorrecto";
+          status.className = "status incorrecto";
+          todosCorrectos = false;
+        }
+      }
+
+      if(todosCorrectos) {
+        alert("¡Código completamente correcto!");
+      }
+    }
+
+    document.getElementById('btnValidar').addEventListener('click', validar);
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const dataGuardada = localStorage.getItem("usuarioData");
+
+        if (dataGuardada) {
+        const usuario = JSON.parse(dataGuardada);
+        console.log("Datos recibidos:", usuario);
+
+        // Ejemplo: mostrar el nombre en pantalla
+        const nombreSpan = document.querySelector(".nombre");
+        if (nombreSpan) {
+            nombreSpan.textContent = usuario.nombre;
+        }
+        } else {
+        console.log("No hay datos guardados en localStorage.");
+        }
+    });
+</script>
+
+
+
+  
+
+</body>
+</html>
+

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Código de Verificación</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="index.js">
+</head>
+<body>
+  <div class="imagen2">
+    <img src="../../bienbenida/view/imagen02.png" alt=""/>
+  </div>
+
+  <div class="texto">
+    <p class="parrafo1">Código de verificación</p>
+    <p class="parrafo2">Código de verificación para tu cuenta</p>
+
+    <div class="codigo">
+      <p class="digito"></p>
+      <p class="digito"></p>
+      <p class="digito"></p>
+      <p class="digito"></p>
+      <p class="digito"></p>
+    </div>
+
+    <p class="parrafo3">El código se actualizará en <span id="contador">10</span>s</p>
+
+    <a href="index2.html">Siguiente</a>
+  </div>
+   <script>
+    let codigoActual = [];
+
+    function generarCodigo() {
+      const digitos = document.querySelectorAll('.digito');
+      codigoActual = [];
+      digitos.forEach(digito => {
+        const n = Math.floor(Math.random() * 10);
+        digito.textContent = n;
+        codigoActual.push(n);
+      });
+      localStorage.setItem('codigoVerificacion', JSON.stringify(codigoActual));
+    }
+
+    function iniciarContador() {
+      let tiempo = 10;
+      const contador = document.getElementById('contador');
+      contador.textContent = tiempo;
+
+      setInterval(() => {
+        tiempo--;
+        contador.textContent = tiempo;
+        if (tiempo === 0) {
+          generarCodigo();
+          tiempo = 10;
+        }
+      }, 1000);
+    }
+
+    window.onload = () => {
+      generarCodigo();
+      iniciarContador();
+    }
+  </script>
+
+</body>
+</html>
+

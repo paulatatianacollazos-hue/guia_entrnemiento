@@ -1,0 +1,52 @@
+body{
+    display: flex;
+    
+}
+
+.imagen2{
+    border: 1px solid rgb(204, 200, 200);
+   margin-left: 50px;
+   
+}
+
+.imagen2 img{
+
+    height: 500px;
+    height: 500px;
+}
+
+p{
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+
+.texto{
+    border: 1px solid rgb(204, 200, 200);
+    margin-left: 10px;
+    width: 800px;
+    height: 590px;
+    text-align: center;
+
+}
+
+.texto a{
+    text-decoration: none;
+    color: white;
+    background-color: #f44236;
+    padding: 10px 100px;
+    font-size: 25px;
+    border-radius: 50px;
+}
+
+.validacion{
+    margin-bottom: 100px;
+
+}
+
+.input{
+    font-size: 20px;
+
+}

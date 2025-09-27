@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Código de Verificación</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="imagen2">
+    <img src="../../bienbenida/view/imagen02.png" alt=""/>
+  </div>
+
+  <div class="texto">
+    <p class="parrafo1">Código de verificación</p>
+    <p class="parrafo2">Código de verificación para tu cuenta</p>
+
+    <div class="validacion">
+        <input type="text" id="nombre" placeholder="Nombre de usuario" class="input"><br><br>
+        <input type="text" id="saldo" placeholder="saldo inicial" />
+    
+    </div>
+    <script>
+        const input = document.getElementById('nombre');
+        const input2 = document.getElementById('saldo')
+        localStorage.setItem('codigoVerificacion', JSON.stringify(input));
+    </script>
+    <script>
+  // Simulamos guardar datos cuando se carga esta página
+    document.addEventListener("DOMContentLoaded", function () {
+        const usuario = {
+        nombre: "Juan", // podrías obtener esto desde un formulario u otra lógica
+        estado: "activo",
+        seleccion: "envio_dinero"
+        };
+
+    localStorage.setItem("usuarioData", JSON.stringify(usuario));
+    console.log("Datos guardados en localStorage.");
+  });
+</script>
+    
+    <a href="../../validacion/view/index.html">Siguiente</a>
+  </div>
